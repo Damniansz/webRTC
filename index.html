@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Videollamada WebRTC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    video {
+      width: 320px;
+      background: black;
+      margin: 10px;
+      border: 2px solid #333;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #estado {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Videollamada WebRTC básica</h2>
+
+  <h3>Mi cámara</h3>
+  <video id="localVideo" autoplay playsinline muted></video>
+
+  <h3>Cámara remota</h3>
+  <video id="remoteVideo" autoplay playsinline></video>
+
+  <br>
+
+  <button id="startButton">Iniciar</button>
+  <button id="muteButton" disabled>Mutear audio</button>
+  <button id="cameraButton" disabled>Apagar cámara</button>
+  <button id="hangupButton" disabled>Colgar</button>
+
+  <p id="estado">Estado: esperando inicio</p>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
